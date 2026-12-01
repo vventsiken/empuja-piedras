@@ -6,7 +6,20 @@ import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Nivel {
 
+    private String titulo;
+    private int numNivel;
+    private String nivelInicial;
+    private String nivelActual;
+    private Personaje personaje;
+
     public Nivel(String titulo, String nivel, int numNivel) {
+        this.titulo = titulo;
+        this.numNivel = numNivel;
+        this.nivelInicial = nivel;
+        this.nivelActual = nivel;
+        if (this.personaje == null){
+            throw new RuntimeException("El nivel no contiene un personaje( " + Const.JUGADOR + ")");
+        }
     }
 
     public Personaje buscarPersonaje() {
