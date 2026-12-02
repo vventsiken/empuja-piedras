@@ -9,6 +9,8 @@ public class Const {
     public static final String COLOCADA = "*";
     public static final String SUPERPUESTO = "+";
 
+
+
     public static final String NIVELES =
             "Primer empuje\n"
             + "......\n"
