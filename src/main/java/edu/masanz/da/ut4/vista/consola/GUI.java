@@ -23,31 +23,31 @@ public class GUI {
     }
 
     public static void mostrarMenu() {
-        System.out.println("Opciones disponibles:");
-        System.out.println("    W. Mover arriba");
-        System.out.println("    A. Mover izquierda");
-        System.out.println("    S. Mover abajo");
-        System.out.println("    D. Mover derecha");
-        System.out.println("    0. Salir");
+        mostrarMensaje("Opciones disponibles:");
+        mostrarMensaje("    W. Mover arriba");
+        mostrarMensaje("    A. Mover izquierda");
+        mostrarMensaje("    S. Mover abajo");
+        mostrarMensaje("    D. Mover derecha");
+        mostrarMensaje("    0. Salir");
     }
 
     public static void mostrarCasilla(String simbolo) {
         switch (simbolo){
-            case "J"->
-                    System.out.println("[J]");
-            case "P"->
-                    System.out.println("[P]");
-            case "D"->
-                    System.out.println("[D]");
-            case "."->
-                    System.out.println("[.]");
-            case "*"->
-                    System.out.println("[*]");
+            case Const.JUGADOR->
+                    mostrarMensaje("[" + GUI.CIAN + "J" + GUI.RESET + "]");
+            case Const.PIEDRA->
+                    mostrarMensaje("[" + GUI.MAGENTA+ "P" + GUI.RESET + "]");
+            case Const.DESTINO->
+                    mostrarMensaje("[" + GUI.ROJO + "D" + GUI.RESET + "]");
+            case Const.LIBRE->
+                    mostrarMensaje("[.]");
+            case Const.COLOCADA->
+                    mostrarMensaje("[" + GUI.VERDE + "*" + GUI.RESET + "]");
         }
     }
 
     public static void nuevaLinea() {
-        System.out.println();
+        mostrarMensaje("");
     }
 
     public static void mostrarMensaje(String mensaje) {

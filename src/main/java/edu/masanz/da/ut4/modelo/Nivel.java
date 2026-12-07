@@ -17,17 +17,31 @@ public class Nivel {
         this.numNivel = numNivel;
         this.nivelInicial = nivel;
         this.nivelActual = nivel;
+        this.personaje = buscarPersonaje();
         if (this.personaje == null){
             throw new RuntimeException("El nivel no contiene un personaje( " + Const.JUGADOR + ")");
         }
     }
 
     public Personaje buscarPersonaje() {
+        for (int fila = 0; fila < getFilas(); fila++) {
+            for (int columna = 0; columna < getColumnas(); columna++) {
+                if (Const.JUGADOR.equals(obtenerCasilla(fila,columna))){
+                   return new Personaje(fila,columna);
+                }
+            }
+        }
         return null;
     }
 
     public String obtenerCasilla(int fila, int columna) {
-        return null;
+        if (!contiene(fila, columna)){
+            return null;
+        }
+
+        int posicion = fila * (getColumnas() + 1) + columna;
+
+        return nivelActual.substring(posicion, posicion + 1);
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
