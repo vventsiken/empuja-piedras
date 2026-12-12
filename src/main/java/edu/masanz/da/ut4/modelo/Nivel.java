@@ -4,6 +4,8 @@ import edu.masanz.da.ut4.conf.Const;
 import edu.masanz.da.ut4.utilidades.Util;
 import edu.masanz.da.ut4.vista.consola.GUI;
 
+import java.rmi.server.UnicastRemoteObject;
+
 public class Nivel {
 
     private String titulo;
@@ -45,22 +47,48 @@ public class Nivel {
     }
 
     public void modificarCasilla(int fila, int columna, String casilla) {
+        if (!contiene(fila,columna) || casilla == null || casilla.isEmpty()) {
+            return;
+        }
+        //int indice = indiceDe(fila,columna);
     }
 
     public boolean contiene(int fila, int columna) {
-        return false;
+
+        if (fila >= 0 && fila < getFilas()){
+            return true;
+        } else  if (columna >= 0 && columna < getColumnas()){
+            return true;
+        }else {
+            return false;
+        }
     }
 
     public int getFilas() {
-        return 0;
+        if (nivelActual == null || nivelActual.isEmpty()){
+            return 0;
+        }
+        int contador = 0;
+        for (int i = 0; i < nivelActual.length(); i++) {
+            if (nivelActual.charAt(i) == '\n'){
+                contador++;
+            }
+        }
+        return contador;
     }
 
+
     public int getColumnas() {
-        return 0;
+        if (nivelActual == null || nivelActual.isEmpty()){
+            return 0;
+        }
+        int salto = 0;
+        salto = nivelActual.indexOf('\n');
+        return salto >= 0 ? salto : nivelActual.length();
     }
 
     public boolean estaTerminada() {
-        return false;
+        return nivelActual != null && !nivelActual.contains(Const.PIEDRA);
     }
 
     public boolean mover(String accion) {
@@ -74,20 +102,18 @@ public class Nivel {
     }
 
     public String getTitulo() {
-        return null;
+        return titulo;
     }
 
     public void reiniciar() {
+        this.nivelActual = this.nivelInicial;
+        this.personaje = buscarPersonaje();
     }
 
     public void siguienteNivel() {
     }
 
-    public int getNumNivel() {
-        return 0;
-    }
+    public int getNumNivel() {return numNivel;}
 
-    public String getNivelInicial() {
-        return null;
-    }
+    public String getNivelInicial() {return nivelInicial;}
 }
