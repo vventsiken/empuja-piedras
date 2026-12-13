@@ -50,7 +50,10 @@ public class Nivel {
         if (!contiene(fila,columna) || casilla == null || casilla.isEmpty()) {
             return;
         }
-        //int indice = indiceDe(fila,columna);
+        int posicion = fila * (getColumnas() + 1) + columna;
+        String inicio = nivelActual.substring(0,posicion);
+        String ultimo = nivelActual.substring(posicion +1);
+        this.nivelActual = inicio + casilla + ultimo;
     }
 
     public boolean contiene(int fila, int columna) {
@@ -92,13 +95,95 @@ public class Nivel {
     }
 
     public boolean mover(String accion) {
+        if (accion == null || estaTerminada() || personaje == null){
+            return false;
+        }
+
+        int movimientoFila = 0;
+        int movimientoColumna = 0;
+
+        switch (accion){
+            case "W" -> movimientoFila = -1;
+            case "A" -> movimientoColumna = -1;
+            case "S" -> movimientoFila = 1;
+            case "D" -> movimientoColumna = 1;
+        }
+
+        int filaActual = personaje.getFila();
+        int columnaActual = personaje.getColumna();
+        int filaSiguiente = filaActual + movimientoFila;
+        int columnaSiguiente = columnaActual + movimientoColumna;
+
+        if (!contiene(filaSiguiente,columnaSiguiente)){
+            return false;
+        }
+
+        String casillaSiguiente = obtenerCasilla(filaSiguiente, columnaSiguiente);
+        if (Const.LIBRE.equals(casillaSiguiente)){
+            modificarCasilla(filaActual,columnaActual,Const.LIBRE);
+            modificarCasilla(filaSiguiente,columnaSiguiente,Const.JUGADOR);
+
+            personaje.setFila(filaSiguiente);
+            personaje.setColumna(columnaSiguiente);
+        }
+
+        if (Const.PIEDRA.equals(casillaSiguiente)){
+            int filaSiguientePiedra = filaSiguiente + movimientoFila;
+            int columnaSiguientePiedra = columnaSiguiente + movimientoColumna;
+
+            if (!contiene(filaSiguientePiedra, columnaSiguientePiedra)){
+                return false;
+            }
+
+            String casillaSiguientePiedra = obtenerCasilla(filaSiguientePiedra,columnaSiguientePiedra);
+
+            if (Const.LIBRE.equals(casillaSiguientePiedra)){
+                modificarCasilla(filaSiguiente,columnaSiguiente,Const.JUGADOR);
+                modificarCasilla(filaSiguientePiedra,columnaSiguientePiedra,Const.PIEDRA);
+                modificarCasilla(filaActual,columnaActual,Const.LIBRE);
+
+                personaje.setColumna(columnaSiguiente);
+                personaje.setFila(filaSiguiente);
+                return true;
+
+            } else if (Const.DESTINO.equals(casillaSiguientePiedra)){
+                modificarCasilla(filaSiguientePiedra,columnaSiguientePiedra,Const.COLOCADA);
+                modificarCasilla(filaSiguiente,columnaSiguiente,Const.JUGADOR);
+                modificarCasilla(filaActual,columnaActual,Const.LIBRE);
+
+                personaje.setFila(filaSiguiente);
+                personaje.setColumna(columnaSiguiente);
+                return true;
+            }
+        }
         return false;
     }
 
     public void mostrarMapa() {
+        GUI.nuevaLinea();
+        int filas = getFilas();
+        int columnas = getColumnas();
+        for (int f = 0; f < filas; f++) {
+            for (int c = 0; c < columnas; c++) {
+                GUI.mostrarCasilla(obtenerCasilla(f,c));
+            }
+            GUI.nuevaLinea();
+        }
     }
 
     public void gestionarAccion(String accion) {
+        if (accion == null || "0".equals(accion)){
+            return;
+        }
+        if ("W".equals(accion) || "A".equals(accion) || "S".equals(accion) || "D".equals(accion)){
+            if (mover(accion)){
+                GUI.mostrarMensaje("Te has desplazado a la fila " + personaje.getFila()
+                        + ", columna " + personaje.getColumna() + ".");
+            }else {
+                GUI.mostrarMensaje("Acción no válida.");
+            }
+        }
+
     }
 
     public String getTitulo() {
