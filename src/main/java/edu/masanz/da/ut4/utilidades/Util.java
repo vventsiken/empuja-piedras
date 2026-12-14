@@ -14,15 +14,16 @@ public class Util {
             idxHasta = Const.NIVELES.indexOf("---");
             txtBloque = Const.NIVELES.substring(idxDesde,idxHasta);
             System.out.println(txtBloque);
-            String titulo = txtBloque.substring(txtBloque.indexOf('\n'));
+            String titulo = txtBloque.substring(0, txtBloque.indexOf('\n'));
             String txtNivel = txtBloque.substring(txtBloque.indexOf('\n')+1,txtBloque.length());
             nivel = new Nivel(titulo,txtNivel,n);
 
-        }else {
-            idxDesde = Const.NIVELES.indexOf("---");
-            idxHasta = Const.NIVELES.indexOf("---", idxDesde + 3);
+        }else if (n > 1 && n < txtBloque.length()){
+
+            String titulo = txtBloque.substring(txtBloque.indexOf('-')+3);
+
         }
-        return null;
+        return nivel;
     }
 
     public static int getTotalNiveles() {

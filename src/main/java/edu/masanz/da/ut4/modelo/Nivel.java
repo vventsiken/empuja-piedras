@@ -125,6 +125,7 @@ public class Nivel {
 
             personaje.setFila(filaSiguiente);
             personaje.setColumna(columnaSiguiente);
+            return true;
         }
 
         if (Const.PIEDRA.equals(casillaSiguiente)){
