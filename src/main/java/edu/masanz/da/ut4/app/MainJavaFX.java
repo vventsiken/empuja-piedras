@@ -7,5 +7,6 @@ public class MainJavaFX {
 
     public static void main(String[] args) {
         Application.launch(AplicacionJavaFX.class, args);
+
     }
 }

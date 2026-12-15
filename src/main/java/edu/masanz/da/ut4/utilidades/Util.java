@@ -6,34 +6,30 @@ import edu.masanz.da.ut4.modelo.Nivel;
 public class Util {
 
     public static Nivel generarNivel(int n) {
-        Nivel nivel = null;
-        int idxDesde =0;
-        int idxHasta= Const.NIVELES.length();
-        String txtBloque = "";
-        if (n == 1){
-            idxHasta = Const.NIVELES.indexOf("---");
-            txtBloque = Const.NIVELES.substring(idxDesde,idxHasta);
-            System.out.println(txtBloque);
-            String titulo = txtBloque.substring(0, txtBloque.indexOf('\n'));
-            String txtNivel = txtBloque.substring(txtBloque.indexOf('\n')+1,txtBloque.length());
-            nivel = new Nivel(titulo,txtNivel,n);
-
-        }else if (n > 1 && n < txtBloque.length()){
-
-            String titulo = txtBloque.substring(txtBloque.indexOf('-')+3);
-
+        int startIn = 0;
+        int endIn = Const.NIVELES.indexOf("---\n");
+        for (int i = 1; i <= n; i++) {
+            startIn = endIn +4;
+            endIn = Const.NIVELES.indexOf("---\n", startIn);
         }
-        return nivel;
+        endIn = endIn == -1 ? Const.NIVELES.length() : endIn;
+        int idxTitle = Const.NIVELES.indexOf("\n", startIn);
+        String titulo = Const.NIVELES.substring(startIn, idxTitle);
+        String txtNivel = Const.NIVELES.substring(idxTitle+1, endIn);
+        return new Nivel(titulo, txtNivel, n);
     }
 
-    public static int getTotalNiveles() {
+    public static int getTotalNiveles(){
         int numNiveles = 0;
-        if (Const.NIVELES.isBlank()){return 0; }
-        int idxSeparador = Const.NIVELES.indexOf("---");
-        if (idxSeparador == -1){ return 1; }
-        numNiveles = 1;
-        while (idxSeparador != -1) {
-            idxSeparador = Const.NIVELES.indexOf("---",idxSeparador + 3);
+        int startIn = 0;
+        int endIn = Const.NIVELES.indexOf("---\n");
+        boolean masNiveles = true;
+        while(masNiveles) {
+            startIn = endIn +4;
+            endIn = Const.NIVELES.indexOf("---\n", startIn);
+            if(endIn == -1){
+                masNiveles = false;
+            }
             numNiveles++;
         }
         return numNiveles;
